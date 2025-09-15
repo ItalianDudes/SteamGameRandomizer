@@ -1,0 +1,12 @@
+{
+  "steam_game_paths": [],
+  "steam_game_exclusions": [
+    "Steam Controller Configs",
+    "Steamworks Shared",
+    "wallpaper_engine",
+    "SteamLinuxRuntime_sniper",
+    "3DMark",
+    "Proton 9.0 (Beta)"
+  ],
+  "show_game_list": true
+}

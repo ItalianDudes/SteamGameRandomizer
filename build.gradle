@@ -1,0 +1,59 @@
+plugins {
+    id 'com.gradleup.shadow' version '8.3.6'
+    id 'java'
+}
+
+// Versioning
+def versionNumber = '1.0'
+def versionType = 'RELEASE' // RELEASE | BETA | ALPHA | DEV
+def versionMarker = versionType.charAt(0)
+
+group = 'it.italiandudes'
+version = versionNumber+versionMarker
+
+// Repository List
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs 'lib'
+    }
+}
+
+// Dependencies
+dependencies {
+    compileOnly 'org.jetbrains:annotations:26.0.1'
+    implementation 'org.apache.commons:commons-lang3:3.18.0'
+    implementation 'commons-io:commons-io:2.18.0'
+    implementation 'it.italiandudes:idl:1.2.2'
+    implementation 'org.json:json:20240303'
+}
+
+// Main Build Configuration
+shadowJar {
+    manifest {
+        attributes "Main-Class" : 'it.italiandudes.steam_game_randomizer.SteamGameRandomizer'
+        attributes "Title" : "Steam Game Randomizer"
+        attributes "Vendor" : "ItalianDudes"
+        attributes "Version" : archiveVersion.get()
+        attributes "Version-Number" : archiveVersion.get()
+        attributes "Version-Type" : versionType
+        attributes "Version-Marker" : versionMarker
+        attributes "Timestamp" : new Date().format("dd/MM/yyyy HH:mm:ss.sss")
+    }
+    archiveFileName = getRootDir().getName() + "-" + archiveVersion.get() + ".jar"
+}
+
+// Dev Tasks
+tasks.register('buildJar') {
+    dependsOn shadowJar
+    group = "Build"
+    description = "Build and assemble the program"
+}
+
+tasks.register('runClient', Exec) {
+    dependsOn buildJar
+    group = "Execution"
+    description = "Build, assemble and run the program"
+    standardInput = System.in
+    commandLine "java", "-jar", jar.archiveFile.get()
+}
