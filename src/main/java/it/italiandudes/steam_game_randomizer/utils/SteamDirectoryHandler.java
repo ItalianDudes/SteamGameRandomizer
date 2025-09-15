@@ -57,6 +57,14 @@ public final class SteamDirectoryHandler {
             }
         }
 
+        JSONArray externalNonSteamGamesArray = Settings.getSettings().getJSONArray(Defs.SettingsKeys.EXTERNAL_NON_STEAM_GAMES);
+        if (externalNonSteamGamesArray != null && !externalNonSteamGamesArray.isEmpty()) {
+            for (int i = 0; i < externalNonSteamGamesArray.length(); i++) {
+                String nonSteamGameName = externalNonSteamGamesArray.getString(i);
+                gameDirs.add(nonSteamGameName);
+            }
+        }
+
         return new ArrayList<@NotNull String>(gameDirs.stream().distinct().toList());
     }
 }

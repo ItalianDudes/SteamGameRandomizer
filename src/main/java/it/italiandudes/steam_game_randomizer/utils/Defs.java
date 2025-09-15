@@ -22,6 +22,7 @@ public final class Defs {
         public static final String STEAM_GAME_PATHS = "steam_game_paths";
         public static final String STEAM_GAME_EXCLUSIONS = "steam_game_exclusions";
         public static final String SHOW_GAME_LIST = "show_game_list";
+        public static final String EXTERNAL_NON_STEAM_GAMES = "external_non_steam_games";
     }
 
     // Resources Location

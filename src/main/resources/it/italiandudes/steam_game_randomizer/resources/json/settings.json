@@ -1,5 +1,6 @@
 {
   "steam_game_paths": [],
+  "external_non_steam_games": [],
   "steam_game_exclusions": [
     "Steam Controller Configs",
     "Steamworks Shared",

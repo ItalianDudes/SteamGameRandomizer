@@ -55,6 +55,12 @@ public final class Settings {
             SETTINGS.remove(Defs.SettingsKeys.SHOW_GAME_LIST);
             SETTINGS.put(Defs.SettingsKeys.SHOW_GAME_LIST, true);
         }
+        try {
+            SETTINGS.getJSONArray(Defs.SettingsKeys.EXTERNAL_NON_STEAM_GAMES);
+        } catch (JSONException e) {
+            SETTINGS.remove(Defs.SettingsKeys.EXTERNAL_NON_STEAM_GAMES);
+            SETTINGS.put(Defs.SettingsKeys.EXTERNAL_NON_STEAM_GAMES, new JSONArray());
+        }
         writeJSONSettings();
     }
 
